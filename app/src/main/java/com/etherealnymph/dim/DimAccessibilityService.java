@@ -33,6 +33,7 @@ public class DimAccessibilityService extends AccessibilityService {
     private FloatingBallView ball;
     private WindowManager.LayoutParams ballParams;
     private BroadcastReceiver screenReceiver;
+    private int[] bounds;
 
     public static DimAccessibilityService peek() {
         return instance;
@@ -73,6 +74,7 @@ public class DimAccessibilityService extends AccessibilityService {
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         if (ball != null && ballParams != null) {
+            bounds = usableSize();
             moveBall(ballParams.x, ballParams.y);
         }
     }
@@ -105,7 +107,7 @@ public class DimAccessibilityService extends AccessibilityService {
         if (ball != null || windowManager == null) {
             return;
         }
-        int[] size = usableSize();
+        int[] size = bounds = usableSize();
         int ballSize = Ui.dp(this, 62);
         int x;
         int y;
@@ -175,9 +177,10 @@ public class DimAccessibilityService extends AccessibilityService {
         if (ball == null || ballParams == null || windowManager == null) {
             return;
         }
-        int[] size = usableSize();
+        int[] size = bounds;
         int clampedX = clamp(x, 0, Math.max(0, size[0] - ballParams.width));
         int clampedY = clamp(y, 0, Math.max(0, size[1] - ballParams.height));
+        if (ballParams.x == clampedX && ballParams.y == clampedY) return;
         ballParams.x = clampedX;
         ballParams.y = clampedY;
         ball.setPosition(clampedX, clampedY);

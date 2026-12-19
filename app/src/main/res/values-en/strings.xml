@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Dim</string>
-    <string name="app_tagline">ANDROID 14 · ONE TAP TO DIM</string>
+    <string name="app_name">Dim Next</string>
+    <string name="app_tagline">Lock with a tap or a shortcut</string>
     <string name="dial_caption">Tap the ring to turn the screen off</string>
 
     <string name="status_ready_accessibility">Ready · Accessibility</string>
@@ -31,7 +31,6 @@
     <string name="setup_body">Android needs one system grant before an app may turn the display off. Pick either one; both can be revoked later.</string>
     <string name="setup_accessibility_title">Accessibility service</string>
     <string name="setup_accessibility_desc">Recommended. No device admin, and it also powers the floating ball. It only performs the system lock action and never reads the screen.</string>
-    <string name="setup_accessibility_badge">Recommended</string>
     <string name="setup_admin_title">Device admin</string>
     <string name="setup_admin_desc">Grants only “force lock”. No wipe, no password, no other policy.</string>
     <string name="setup_action_open">Enable</string>
@@ -57,8 +56,8 @@
     <string name="settings_floating_sub">Requires the accessibility service</string>
     <string name="settings_revoke_admin">Revoke device admin</string>
     <string name="settings_revoke_admin_sub">Accessibility keeps working afterwards</string>
-    <string name="settings_version">Dim 1.0.0 · targetSdk 34</string>
-    <string name="settings_about">A one-tap screen-off tool designed for Android 14</string>
+    <string name="settings_version">Dim Next · 1.1.0</string>
+    <string name="settings_about">Choose a lock method and customize the floating button.</string>
 
     <string name="tile_label">Dim</string>
     <string name="tile_description">Tap to turn the screen off</string>
@@ -82,9 +81,9 @@
     <string name="revoke_confirm">Revoke</string>
     <string name="cancel">Cancel</string>
 
-    <string name="accessibility_label">Dim (lock service)</string>
+    <string name="accessibility_label">Dim (lock service) Next</string>
     <string name="accessibility_description">Lets Dim perform the system lock-screen action from anywhere. The service never reads screen content and never collects or uploads data.</string>
-    <string name="admin_label">Dim · Device admin</string>
+    <string name="admin_label">Dim · Device admin Next</string>
     <string name="admin_description">Lets Dim lock the screen. Only the force-lock policy is used.</string>
     <string name="admin_explanation">Dim needs the “lock screen” permission so a tap on the ring or tile can turn the display off immediately.</string>
     <string name="admin_disable_warning">Without this, Dim cannot lock the screen through device admin.</string>

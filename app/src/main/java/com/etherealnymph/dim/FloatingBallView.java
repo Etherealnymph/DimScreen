@@ -49,14 +49,14 @@ class FloatingBallView extends View {
         setFocusable(true);
         setContentDescription(context.getString(R.string.floating_description));
 
-        discPaint.setColor(0xF2141C27);
+        discPaint.setColor(0xF2172840);
         ringPaint.setStyle(Paint.Style.STROKE);
         ringPaint.setStrokeWidth(Ui.dp(context, 1.2f));
-        ringPaint.setColor(0x9A74E8C8);
+        ringPaint.setColor(0x9A72BBFF);
         glyphPaint.setStyle(Paint.Style.STROKE);
         glyphPaint.setStrokeWidth(Ui.dp(context, 2.3f));
         glyphPaint.setStrokeCap(Paint.Cap.ROUND);
-        glyphPaint.setColor(0xFF74E8C8);
+        glyphPaint.setColor(0xFF72BBFF);
         setElevation(Ui.dp(context, 6));
     }
 
@@ -77,7 +77,7 @@ class FloatingBallView extends View {
         float radius = Math.min(w, h) / 2f - Ui.dp(getContext(), 7);
         haloPaint.setShader(new RadialGradient(
                 cx, cy, Math.max(1f, radius * 1.32f),
-                new int[]{0x5574E8C8, 0x2274E8C8, 0x0074E8C8},
+                new int[]{0x5572BBFF, 0x2272BBFF, 0x0072BBFF},
                 new float[]{0f, 0.55f, 1f},
                 Shader.TileMode.CLAMP));
     }

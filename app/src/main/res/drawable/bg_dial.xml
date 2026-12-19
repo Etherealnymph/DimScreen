@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/accent_soft">
+    <item>
+        <shape android:shape="oval">
+            <gradient android:angle="315" android:startColor="#009AE4"
+                android:centerColor="#6C78D2" android:endColor="#9F50A3" />
+        </shape>
+    </item>
+    <item android:left="3dp" android:right="3dp" android:top="3dp" android:bottom="3dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/surface" />
+            <stroke android:width="10dp" android:color="@color/surface_high" />
+        </shape>
+    </item>
+</ripple>

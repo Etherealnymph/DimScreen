@@ -2,7 +2,7 @@
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut
         android:enabled="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/app_mark"
         android:shortcutDisabledMessage="@string/shortcut_disabled"
         android:shortcutId="lock_now"
         android:shortcutLongLabel="@string/shortcut_long"
@@ -10,6 +10,6 @@
         <intent
             android:action="com.etherealnymph.dim.action.LOCK_NOW"
             android:targetClass="com.etherealnymph.dim.QuickLockActivity"
-            android:targetPackage="com.etherealnymph.dim" />
+            android:targetPackage="com.etherealnymph.dim.next" />
     </shortcut>
 </shortcuts>

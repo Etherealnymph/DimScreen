@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_top">#06070B</color>
-    <color name="bg_bottom">#0C121C</color>
-    <color name="surface">#121A25</color>
-    <color name="surface_high">#18222F</color>
-    <color name="stroke">#1FFFFFFF</color>
-    <color name="stroke_soft">#12FFFFFF</color>
-    <color name="text_primary">#F3F6F9</color>
-    <color name="text_secondary">#93A0B4</color>
-    <color name="text_tertiary">#5F6C7E</color>
-    <color name="accent">#74E8C8</color>
-    <color name="accent_soft">#3374E8C8</color>
-    <color name="accent_deep">#2C7A68</color>
-    <color name="warn">#E7B778</color>
-    <color name="danger">#E58A8A</color>
-    <color name="ink">#08120F</color>
+    <color name="bg_top">#F5F8FE</color>
+    <color name="bg_bottom">#EAF0FA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_high">#F1F6FF</color>
+    <color name="stroke">#CCD8EB</color>
+    <color name="stroke_soft">#E2E9F5</color>
+    <color name="text_primary">#172444</color>
+    <color name="text_secondary">#40506B</color>
+    <color name="text_tertiary">#536783</color>
+    <color name="accent">#175BAD</color>
+    <color name="accent_soft">#E0ECFF</color>
+    <color name="accent_deep">#14529A</color>
+    <color name="warn">#92500D</color>
+    <color name="danger">#B02F48</color>
+    <color name="ink">#FFFFFF</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

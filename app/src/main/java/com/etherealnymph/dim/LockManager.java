@@ -83,26 +83,12 @@ public final class LockManager {
     }
 
     public static Method effective(Context context) {
-        String pref = Prefs.method(context);
-        boolean accessibility = isAccessibilityConnected();
-        boolean admin = isAdminActive(context);
-
-        if (Prefs.METHOD_ACCESSIBILITY.equals(pref)) {
-            if (accessibility) {
-                return Method.ACCESSIBILITY;
-            }
-            return admin ? Method.DEVICE_ADMIN : Method.NONE;
-        }
-        if (Prefs.METHOD_ADMIN.equals(pref)) {
-            if (admin) {
-                return Method.DEVICE_ADMIN;
-            }
-            return accessibility ? Method.ACCESSIBILITY : Method.NONE;
-        }
-        if (accessibility) {
+        boolean live = isAccessibilityConnected();
+        if (live && !Prefs.METHOD_ADMIN.equals(Prefs.method(context))) {
             return Method.ACCESSIBILITY;
         }
-        return admin ? Method.DEVICE_ADMIN : Method.NONE;
+        if (isAdminActive(context)) return Method.DEVICE_ADMIN;
+        return live ? Method.ACCESSIBILITY : Method.NONE;
     }
 
     /** 立即熄屏。可从 Activity、TileService、无障碍服务里调用。 */
@@ -113,7 +99,7 @@ public final class LockManager {
             if (service != null && service.lockScreen()) {
                 return Result.LOCKED;
             }
-            return lockWithAdmin(context) ? Result.LOCKED : Result.FAILED;
+            return isAdminActive(context) && lockWithAdmin(context) ? Result.LOCKED : Result.FAILED;
         }
         if (method == Method.DEVICE_ADMIN) {
             return lockWithAdmin(context) ? Result.LOCKED : Result.FAILED;
@@ -123,9 +109,6 @@ public final class LockManager {
 
     @SuppressWarnings("deprecation")
     private static boolean lockWithAdmin(Context context) {
-        if (!isAdminActive(context)) {
-            return false;
-        }
         DevicePolicyManager dpm = (DevicePolicyManager) context.getSystemService(Context.DEVICE_POLICY_SERVICE);
         if (dpm == null) {
             return false;

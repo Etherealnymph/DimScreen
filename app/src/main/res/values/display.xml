@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="display_title">显示设置</string>
+    <string name="display_theme">主题</string>
+    <string name="display_text">字体大小</string>
+    <string name="display_width">默认窗口大小</string>
+    <string name="display_save">保存</string>
+    <string name="display_hint">窗口宽度会适配小屏幕，保存后重新加载。</string>
+    <string-array name="display_themes">
+        <item>跟随系统</item>
+        <item>日间</item>
+        <item>夜间</item>
+    </string-array>
+    <string-array name="display_fonts">
+        <item>跟随系统</item>
+        <item>小 · 90%</item>
+        <item>大 · 115%</item>
+        <item>特大 · 130%</item>
+    </string-array>
+    <string-array name="display_sizes">
+        <item>自适应</item>
+        <item>紧凑 · 360 dp</item>
+        <item>标准 · 480 dp</item>
+        <item>宽屏 · 720 dp</item>
+    </string-array>
+</resources>

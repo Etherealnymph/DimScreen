@@ -4,10 +4,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.etherealnymph.dim.ui.AuroraBackdropView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
     <ScrollView
         android:id="@+id/scroll"
         android:layout_width="match_parent"
@@ -52,27 +48,33 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
-                        android:letterSpacing="0.28"
+                        android:letterSpacing="0.025"
                         android:text="@string/app_tagline"
                         android:textColor="@color/text_tertiary"
-                        android:textSize="10sp" />
+                        android:textSize="12sp" />
                 </LinearLayout>
 
                 <ImageButton
                     android:id="@+id/btn_settings"
-                    android:layout_width="46dp"
-                    android:layout_height="46dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:background="?android:attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/cd_settings"
                     android:padding="11dp"
                     android:src="@drawable/ic_settings" />
             </LinearLayout>
 
-            <com.etherealnymph.dim.ui.LockDialView
+            <ImageButton
                 android:id="@+id/dial"
-                android:layout_width="244dp"
-                android:layout_height="244dp"
-                android:layout_marginTop="24dp" />
+                android:layout_width="196dp"
+                android:layout_height="196dp"
+                android:layout_marginTop="28dp"
+                android:layout_marginBottom="18dp"
+                android:contentDescription="@string/dial_description"
+                android:background="@drawable/bg_dial"
+                android:padding="48dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/app_mark" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -85,6 +87,7 @@
 
             <LinearLayout
                 android:id="@+id/status_chip"
+                android:minHeight="48dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -98,7 +101,7 @@
                 android:paddingEnd="14dp"
                 android:paddingBottom="8dp">
 
-                <com.etherealnymph.dim.ui.BreathingDotView
+                <View android:background="@drawable/bg_status"
                     android:id="@+id/status_dot"
                     android:layout_width="12dp"
                     android:layout_height="12dp" />
@@ -109,7 +112,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:textColor="@color/text_secondary"
-                    android:textSize="11.5sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
 
             <LinearLayout

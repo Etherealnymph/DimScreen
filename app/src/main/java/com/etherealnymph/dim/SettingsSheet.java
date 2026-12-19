@@ -22,6 +22,7 @@ final class SettingsSheet {
     private final Activity host;
     private final Runnable onChanged;
     private final Runnable openSetup;
+    private final Runnable openDisplay;
 
     private Dialog dialog;
     private ImageView checkAuto;
@@ -32,10 +33,11 @@ final class SettingsSheet {
     private TextView floatingSub;
     private View revokeRow;
 
-    SettingsSheet(Activity host, Runnable onChanged, Runnable openSetup) {
+    SettingsSheet(Activity host, Runnable onChanged, Runnable openSetup, Runnable openDisplay) {
         this.host = host;
         this.onChanged = onChanged;
         this.openSetup = openSetup;
+        this.openDisplay = openDisplay;
     }
 
     boolean isShowing() {
@@ -63,6 +65,10 @@ final class SettingsSheet {
             window.setWindowAnimations(R.style.SheetAnimation);
         }
 
+        content.findViewById(R.id.display_settings).setOnClickListener(v -> {
+            dismiss();
+            openDisplay.run();
+        });
         checkAuto = content.findViewById(R.id.check_auto);
         checkAccessibility = content.findViewById(R.id.check_acc);
         checkAdmin = content.findViewById(R.id.check_admin);

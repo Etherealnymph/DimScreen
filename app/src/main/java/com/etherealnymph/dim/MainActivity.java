@@ -20,14 +20,12 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.etherealnymph.dim.ui.BreathingDotView;
-import com.etherealnymph.dim.ui.LockDialView;
 import com.etherealnymph.dim.ui.Ui;
 
 public class MainActivity extends Activity {
 
-    private LockDialView dial;
-    private BreathingDotView statusDot;
+    private View dial;
+    private View statusDot;
     private TextView statusText;
     private TextView methodValue;
     private TextView floatingSub;
@@ -36,18 +34,27 @@ public class MainActivity extends Activity {
     private SetupSheet setupSheet;
     private SettingsSheet settingsSheet;
     private boolean setupShown;
+    private android.app.AlertDialog display;
+    private final Runnable guide = this::showSetup;
+
+    @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(base);
+        DisplayOptions.apply(this);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        DisplayOptions.fit(findViewById(R.id.scroll));
         applyEdgeToEdge();
 
         dial = findViewById(R.id.dial);
         statusDot = findViewById(R.id.status_dot);
         statusText = findViewById(R.id.status_text);
 
-        dial.setOnLockListener(this::lockNow);
+        dial.setOnClickListener(v -> lockNow());
         findViewById(R.id.btn_settings).setOnClickListener(v -> openSettings());
         findViewById(R.id.status_chip).setOnClickListener(v -> {
             if (LockManager.isConfigured(this)) {
@@ -58,23 +65,45 @@ public class MainActivity extends Activity {
         });
 
         buildRows();
+        if (savedInstanceState != null) {
+            setupShown = savedInstanceState.getBoolean("guided");
+            if (savedInstanceState.getBoolean("display")) openDisplay();
+            else if (savedInstanceState.getBoolean("settings")) openSettings();
+            else if (savedInstanceState.getBoolean("setup")) showSetup();
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        out.putBoolean("guided", setupShown);
+        out.putBoolean("setup", setupSheet != null && setupSheet.isShowing());
+        out.putBoolean("settings", settingsSheet != null && settingsSheet.isShowing());
+        out.putBoolean("display", display != null && display.isShowing());
+        super.onSaveInstanceState(out);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        refresh();
+        boolean configured = refresh();
         if (setupSheet != null && setupSheet.isShowing()) {
             setupSheet.refresh();
         }
-        if (!LockManager.isConfigured(this) && !setupShown) {
-            setupShown = true;
-            dial.postDelayed(this::showSetup, 520L);
+        if (settingsSheet != null && settingsSheet.isShowing()) settingsSheet.refresh();
+        if (!configured && !setupShown) {
+            dial.postDelayed(guide, 400L);
         }
     }
 
     @Override
+    protected void onPause() {
+        dial.removeCallbacks(guide);
+        super.onPause();
+    }
+
+    @Override
     protected void onDestroy() {
+        if (display != null) display.dismiss();
         if (setupSheet != null) {
             setupSheet.dismiss();
         }
@@ -102,23 +131,28 @@ public class MainActivity extends Activity {
                             | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
         }
 
-        View content = findViewById(R.id.content);
+        View content = findViewById(R.id.scroll);
         int baseTop = content.getPaddingTop();
         int baseBottom = content.getPaddingBottom();
         content.setOnApplyWindowInsetsListener((view, insets) -> {
             int top;
             int bottom;
+            int left;
+            int right;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 Insets bars = insets.getInsets(
                         WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
                 top = bars.top;
                 bottom = bars.bottom;
+                left = bars.left;
+                right = bars.right;
             } else {
                 top = insets.getSystemWindowInsetTop();
                 bottom = insets.getSystemWindowInsetBottom();
+                left = insets.getSystemWindowInsetLeft();
+                right = insets.getSystemWindowInsetRight();
             }
-            view.setPadding(view.getPaddingLeft(), baseTop + top,
-                    view.getPaddingRight(), baseBottom + bottom);
+            view.setPadding(left, baseTop + top, right, baseBottom + bottom);
             return insets;
         });
         content.requestApplyInsets();
@@ -173,41 +207,41 @@ public class MainActivity extends Activity {
 
     private void addDivider(LinearLayout card) {
         View divider = new View(this);
-        divider.setBackgroundColor(0x0FFFFFFF);
+        divider.setBackgroundColor(getColor(R.color.stroke_soft));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 1));
         params.setMarginStart(Ui.dp(this, 58));
         card.addView(divider, params);
     }
 
-    private void refresh() {
-        boolean accessibilityEnabled = LockManager.isAccessibilityEnabled(this);
+    private boolean refresh() {
         boolean accessibilityLive = LockManager.isAccessibilityConnected();
+        boolean accessibilityEnabled = accessibilityLive || LockManager.isAccessibilityEnabled(this);
         LockManager.Method method = LockManager.effective(this);
 
         if (method == LockManager.Method.NONE) {
-            statusDot.setColor(getColor(R.color.warn));
+            statusDot.getBackground().mutate().setTint(getColor(R.color.warn));
             statusText.setText(accessibilityEnabled && !accessibilityLive
                     ? R.string.status_stale
                     : R.string.status_missing);
         } else {
-            statusDot.setColor(getColor(R.color.accent));
+            statusDot.getBackground().mutate().setTint(getColor(R.color.accent));
             statusText.setText(method == LockManager.Method.ACCESSIBILITY
                     ? R.string.status_ready_accessibility
                     : R.string.status_ready_admin);
         }
 
-        methodValue.setText(methodSummary());
+        methodValue.setText(methodSummary(method));
         floatingSwitch.setEnabled(accessibilityEnabled);
         floatingSwitch.setChecked(Prefs.floating(this) && accessibilityEnabled);
         floatingSub.setText(accessibilityEnabled
                 ? R.string.row_floating_sub
                 : R.string.row_floating_locked);
+        return accessibilityEnabled || method != LockManager.Method.NONE;
     }
 
-    private int methodSummary() {
+    private int methodSummary(LockManager.Method method) {
         String pref = Prefs.method(this);
-        LockManager.Method method = LockManager.effective(this);
         if (method == LockManager.Method.NONE) {
             return R.string.method_value_none;
         }
@@ -291,6 +325,8 @@ public class MainActivity extends Activity {
     }
 
     private void showSetup() {
+        dial.removeCallbacks(guide);
+        setupShown = true;
         if (isFinishing() || isDestroyed()) {
             return;
         }
@@ -304,12 +340,18 @@ public class MainActivity extends Activity {
     }
 
     private void openSettings() {
+        dial.removeCallbacks(guide);
+        setupShown = true;
         if (setupSheet != null && setupSheet.isShowing()) {
             setupSheet.dismiss();
         }
         if (settingsSheet == null) {
-            settingsSheet = new SettingsSheet(this, this::refresh, this::showSetup);
+            settingsSheet = new SettingsSheet(this, this::refresh, this::showSetup, this::openDisplay);
         }
         settingsSheet.show();
+    }
+
+    private void openDisplay() {
+        display = DisplayOptions.show(this);
     }
 }
