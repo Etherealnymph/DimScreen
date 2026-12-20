@@ -2,5 +2,5 @@
 <resources>
     <!-- Declare Chinese explicitly so a secondary English locale cannot win.
          All other Chinese strings use the shared default resources. -->
-    <string name="app_name">息屏 Next</string>
+    <string name="app_name">DimScreen</string>
 </resources>

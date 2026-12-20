@@ -1,12 +1,12 @@
-# 息屏 Next · DimScreen
+# DimScreen
 
-[下载 1.1.0 APK](https://etherealnymph.github.io/web-projects/portal/downloads.html#android)　·　Android 10 及以上　·　`com.etherealnymph.dim.next`
+[下载 1.1.1 APK](release/DimScreen-1.1.1.apk)　·　Android 10 及以上　·　`com.etherealnymph.dim.next`
 
 使用主界面按钮、系统快捷设置、桌面快捷方式或悬浮球熄屏。应用不申请网络权限。
 
 DimScreen locks the display through a system accessibility action or device administration. Choose the control that fits your workflow.
 
-Next 使用独立的应用 ID 和签名，可与旧版共同安装。数据和授权彼此独立。下载中心提供安装包及 SHA-256 校验值。
+沿用上一版的应用 ID 和签名，可覆盖升级。无 .next 后缀的早期版本仍为独立应用，数据和授权彼此独立。
 
 <p>
   <img src="preview/day.webp" width="260" alt="日间界面">
@@ -17,7 +17,7 @@ Next 使用独立的应用 ID 和签名，可与旧版共同安装。数据和�
 
 ## 设置与使用
 
-首次打开时选择一种锁屏方式，按系统提示授权。旧版已获授权时，仍需为「息屏 Next」单独设置。
+首次打开时选择一种锁屏方式，按系统提示授权。旧版已获授权时，仍需为「DimScreen」单独设置。
 
 | 操作入口 | 使用方式 |
 | --- | --- |
@@ -28,7 +28,7 @@ Next 使用独立的应用 ID 和签名，可与旧版共同安装。数据和�
 
 自动模式优先尝试系统无障碍锁屏操作。若服务未连接且设备管理员已启用，可回退到管理员锁屏。管理员只申请 `force-lock` 策略。卸载前请先在系统设置里停用已开启的设备管理员，并关闭不再使用的无障碍服务。
 
-## 1.1.0 的变化
+## 1.1.1 的变化
 
 主界面改为静止的矢量按钮和按压反馈，移除了空闲时持续刷新的动画。悬浮球在屏幕尺寸变化时重新计算边界。右上角设置面板支持更大的文字与小屏滚动。
 
@@ -38,7 +38,7 @@ Next 使用独立的应用 ID 和签名，可与旧版共同安装。数据和�
 
 ## 在 Windows 构建
 
-需要 JDK 17、Android SDK Platform 34 和 Build-Tools 34.0.0。可在 Android Studio 打开项目，或使用 PowerShell 脚本。脚本使用 AAPT2、javac、R8、zipalign 和 apksigner，输出 `dist/DimScreen-Next-1.1.0.apk`。
+需要 JDK 17、Android SDK Platform 34 和 Build-Tools 34.0.0。可在 Android Studio 打开项目，或使用 PowerShell 脚本。脚本使用 AAPT2、javac、R8、zipalign 和 apksigner，输出 `dist/DimScreen-1.1.1.apk`。
 
 ```powershell
 .\build-apk.ps1 -JdkPath $env:JAVA_HOME -SdkPath $env:ANDROID_HOME
@@ -49,3 +49,6 @@ Next 使用独立的应用 ID 和签名，可与旧版共同安装。数据和�
 ## 许可
 
 仅供个人学习与自用。
+
+
+作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)。在显示设置中轻点作者按钮即可打开主页。

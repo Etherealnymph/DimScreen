@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">息屏 Next</string>
+    <string name="app_name">DimScreen</string>
     <string name="app_tagline">轻触熄屏，长按图标快速操作</string>
     <string name="dial_caption">轻触圆环，屏幕立即熄灭</string>
 
@@ -39,8 +39,8 @@
     <string name="setup_state_off">未开启</string>
     <string name="setup_close">关闭</string>
     <string name="setup_already_on">已开启，可在设置里撤销</string>
-    <string name="setup_note">「息屏」不会联网，也没有读取屏幕、剪贴板或存储的权限。</string>
-    <string name="setup_accessibility_hint">请在系统「无障碍 → 已下载的应用」中找到「息屏」并开启。</string>
+    <string name="setup_note">「DimScreen」不会联网，也没有读取屏幕、剪贴板或存储的权限。</string>
+    <string name="setup_accessibility_hint">请在系统「无障碍 → 已下载的应用」中找到「DimScreen」并开启。</string>
 
     <string name="settings_title">设置</string>
     <string name="settings_method_label">锁定方式</string>
@@ -56,10 +56,10 @@
     <string name="settings_floating_sub">需要在无障碍服务中开启</string>
     <string name="settings_revoke_admin">撤销设备管理员</string>
     <string name="settings_revoke_admin_sub">撤销后仍可使用无障碍方式熄屏</string>
-    <string name="settings_version">息屏 Next · 1.1.0</string>
+    <string name="settings_version">DimScreen · 1.1.1</string>
     <string name="settings_about">选择授权方式，调整悬浮球和触感。</string>
 
-    <string name="tile_label">熄屏</string>
+    <string name="tile_label">DimScreen</string>
     <string name="tile_description">轻点立即关闭屏幕</string>
     <string name="toast_no_method">请先开启一项熄屏权限</string>
     <string name="toast_lock_failed">熄屏失败，请检查权限后重试</string>
@@ -81,12 +81,12 @@
     <string name="revoke_confirm">撤销</string>
     <string name="cancel">取消</string>
 
-    <string name="accessibility_label">息屏（锁屏服务） Next</string>
-    <string name="accessibility_description">允许「息屏」在任意界面执行系统锁屏动作。该服务不会读取屏幕内容，也不会收集或上传任何信息。</string>
-    <string name="admin_label">息屏 · 设备管理员 Next</string>
-    <string name="admin_description">允许「息屏」锁定屏幕。仅使用 force-lock 一项策略。</string>
-    <string name="admin_explanation">「息屏」需要「锁定屏幕」权限，才能在你点击圆环或磁贴时立即关闭屏幕。</string>
-    <string name="admin_disable_warning">关闭后，「息屏」将无法通过设备管理员方式关闭屏幕。</string>
+    <string name="accessibility_label">DimScreen（锁屏服务）</string>
+    <string name="accessibility_description">允许「DimScreen」在任意界面执行系统锁屏动作。该服务不会读取屏幕内容，也不会收集或上传任何信息。</string>
+    <string name="admin_label">DimScreen · 设备管理员</string>
+    <string name="admin_description">允许「DimScreen」锁定屏幕。仅使用 force-lock 一项策略。</string>
+    <string name="admin_explanation">「DimScreen」需要「锁定屏幕」权限，才能在你点击圆环或磁贴时立即关闭屏幕。</string>
+    <string name="admin_disable_warning">关闭后，「DimScreen」将无法通过设备管理员方式关闭屏幕。</string>
     <string name="floating_description">熄屏悬浮球</string>
     <string name="cd_settings">设置</string>
 </resources>
