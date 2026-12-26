@@ -1,10 +1,14 @@
 # DimScreen
 
-[下载 1.1.2 APK](release/DimScreen-1.1.2.apk)　·　Android 10 及以上　·　`com.etherealnymph.dim.next`
+[下载 1.1.3 APK](release/DimScreen-1.1.3.apk)　·　Android 10 及以上　·　`com.etherealnymph.dim.next`
 
-使用主界面按钮、系统快捷设置、桌面快捷方式或悬浮球熄屏。应用不申请网络权限。
+使用主界面按钮、系统快捷设置、桌面快捷方式或悬浮球熄屏。仅手动检查与下载更新时需要网络。
 
 DimScreen locks the display through a system accessibility action or device administration. Choose the control that fits your workflow.
+
+在「设置」中点「检查更新」。若当前版本还没有该按钮，先下载安装上方的 APK 覆盖升级。业务数据保存在本机，锁屏操作无需联网。手动检查时读取 [更新清单](release/update.json)，选下载后校验大小、SHA-256、包名、签名及版本号，再交给系统确认。也可以在更新页选本地 APK。首次安装更新可能需要在系统设置中允许此来源安装应用。请勿卸载旧版。更新不上传个人数据。
+
+Updates are optional. Use **Check for updates** in settings to download or select a newer, same-signed APK. Confirm installation in Android to keep existing data.
 
 沿用上一版的应用 ID 和签名，可覆盖升级。无 .next 后缀的早期版本仍为独立应用，数据和授权彼此独立。
 
@@ -27,6 +31,10 @@ DimScreen locks the display through a system accessibility action or device admi
 | 悬浮球 | 启用无障碍服务后打开悬浮球，可拖动到屏幕边缘 |
 
 自动模式优先尝试系统无障碍锁屏操作。若服务未连接且设备管理员已启用，可回退到管理员锁屏。管理员只申请 `force-lock` 策略。卸载前请先在系统设置里停用已开启的设备管理员，并关闭不再使用的无障碍服务。
+
+## 1.1.3 的变化（2026-12-26）
+
+增加手动更新、在本机选择 APK 和系统安装确认。检查版本不会自动下载或安装。
 
 ## 1.1.2 的变化（2026-12-26）
 

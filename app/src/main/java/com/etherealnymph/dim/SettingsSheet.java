@@ -71,6 +71,8 @@ final class SettingsSheet {
             dismiss();
             openDisplay.run();
         });
+        content.findViewById(R.id.check_updates).setOnClickListener(v ->
+                io.github.etherealnymph.updates.AppUpdateActivity.open(host));
         checkAuto = content.findViewById(R.id.check_auto);
         checkAccessibility = content.findViewById(R.id.check_acc);
         checkAdmin = content.findViewById(R.id.check_admin);

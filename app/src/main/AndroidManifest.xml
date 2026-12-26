@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 没有任何危险权限：不使用网络、不读取存储、不申请定位。 -->
+    <!-- 只在手动检查更新时联网。锁屏功能不读取存储或位置。 -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <application
         android:allowBackup="false"
         android:enableOnBackInvokedCallback="true"
@@ -13,6 +15,10 @@
         android:roundIcon="@drawable/app_mark"
         android:supportsRtl="true"
         android:theme="@style/Theme.Dim">
+        <activity android:name="io.github.etherealnymph.updates.AppUpdateActivity" android:exported="false"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+        <receiver android:name="io.github.etherealnymph.updates.AppUpdateActivity$Result" android:exported="false" />
 
         <activity
             android:name=".MainActivity"
