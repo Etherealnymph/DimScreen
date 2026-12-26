@@ -56,7 +56,7 @@
     <string name="settings_floating_sub">需要在无障碍服务中开启</string>
     <string name="settings_revoke_admin">撤销设备管理员</string>
     <string name="settings_revoke_admin_sub">撤销后仍可使用无障碍方式熄屏</string>
-    <string name="settings_version">DimScreen · 1.1.1</string>
+    <string name="settings_version">DimScreen · %1$s</string>
     <string name="settings_about">选择授权方式，调整悬浮球和触感。</string>
 
     <string name="tile_label">DimScreen</string>

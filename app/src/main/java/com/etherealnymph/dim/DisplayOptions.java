@@ -97,6 +97,30 @@ final class DisplayOptions {
         return choices;
     }
 
+    static String version(Context c) {
+        try {
+            String name = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName;
+            if (name != null && !name.isEmpty()) return name;
+        } catch (android.content.pm.PackageManager.NameNotFoundException ignored) {}
+        return "unknown";
+    }
+
+    static TextView releaseInfo(Context c) {
+        boolean chinese = "zh".equals(c.getResources().getConfiguration().getLocales().get(0).getLanguage());
+        String pending = chinese ? "待确认" : "Unconfirmed";
+        String version = version(c);
+        if ("unknown".equals(version)) version = pending;
+        String date = version.equals(c.getString(R.string.released_version))
+                ? c.getString(R.string.released_date) : pending;
+        TextView info = new TextView(c);
+        info.setText((chinese ? "版本号  " : "Version  ") + version + (chinese ? "\n更新日期  " : "\nLast updated  ") + date);
+        info.setTextSize(14);
+        info.setLineSpacing(dp(c, 3), 1f);
+        info.setPadding(0, dp(c, 10), 0, dp(c, 4));
+        info.setTextColor(dark(c) ? 0xFFD2DDEF : 0xFF344860);
+        return info;
+    }
+
     static android.widget.Button authorButton(Activity a, Context c) {
         android.widget.Button link = new android.widget.Button(c, null, android.R.attr.borderlessButtonStyle);
         boolean chinese = "zh".equals(c.getResources().getConfiguration().getLocales().get(0).getLanguage());
@@ -135,6 +159,7 @@ final class DisplayOptions {
         note.setTextSize(13);
         note.setPadding(0, dp(c, 10), 0, dp(c, 6));
         body.addView(note);
+        body.addView(releaseInfo(c));
         body.addView(authorButton(a, c));
         AlertDialog dialog = builder.setTitle(R.string.display_title).setView(scroll)
                 .setNegativeButton(android.R.string.cancel, null)

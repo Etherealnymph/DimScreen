@@ -56,7 +56,7 @@
     <string name="settings_floating_sub">Requires the accessibility service</string>
     <string name="settings_revoke_admin">Revoke device admin</string>
     <string name="settings_revoke_admin_sub">Accessibility keeps working afterwards</string>
-    <string name="settings_version">DimScreen · 1.1.1</string>
+    <string name="settings_version">DimScreen · %1$s</string>
     <string name="settings_about">Choose a lock method and customize the floating button.</string>
 
     <string name="tile_label">DimScreen</string>

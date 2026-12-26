@@ -65,6 +65,8 @@ final class SettingsSheet {
             window.setWindowAnimations(R.style.SheetAnimation);
         }
 
+        TextView version = content.findViewById(R.id.settings_version);
+        version.setText(host.getString(R.string.settings_version, DisplayOptions.version(host)));
         content.findViewById(R.id.display_settings).setOnClickListener(v -> {
             dismiss();
             openDisplay.run();

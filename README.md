@@ -1,6 +1,6 @@
 # DimScreen
 
-[下载 1.1.1 APK](release/DimScreen-1.1.1.apk)　·　Android 10 及以上　·　`com.etherealnymph.dim.next`
+[下载 1.1.2 APK](release/DimScreen-1.1.2.apk)　·　Android 10 及以上　·　`com.etherealnymph.dim.next`
 
 使用主界面按钮、系统快捷设置、桌面快捷方式或悬浮球熄屏。应用不申请网络权限。
 
@@ -27,6 +27,10 @@ DimScreen locks the display through a system accessibility action or device admi
 | 悬浮球 | 启用无障碍服务后打开悬浮球，可拖动到屏幕边缘 |
 
 自动模式优先尝试系统无障碍锁屏操作。若服务未连接且设备管理员已启用，可回退到管理员锁屏。管理员只申请 `force-lock` 策略。卸载前请先在系统设置里停用已开启的设备管理员，并关闭不再使用的无障碍服务。
+
+## 1.1.2 的变化（2026-12-26）
+
+显示设置列出安装包版本号、该版更新日期和作者主页入口。版本信息来自已安装的应用，日期来自 `res/values/release.xml` 中的发布记录。自定义版本与记录不符时，日期显示为待确认。
 
 ## 1.1.1 的变化
 

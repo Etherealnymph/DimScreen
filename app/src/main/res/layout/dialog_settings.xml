@@ -335,7 +335,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:gravity="center"
-            android:text="@string/settings_version"
             android:textColor="@color/text_tertiary"
             android:textSize="10sp" />
     </LinearLayout>
